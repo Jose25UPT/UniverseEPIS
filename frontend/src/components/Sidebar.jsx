@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard,
@@ -17,7 +17,6 @@ import {
   Library,
   Building,
   Bot,
-  BookMarked,
   PartyPopper,
   HelpCircle,
   FileCheck2,
@@ -89,31 +88,14 @@ function getRoleFromUser(user) {
 
 function Sidebar() {
   const location = useLocation()
-  const [user, setUser] = useState(null)
-
-  useEffect(() => {
-    const u = JSON.parse(localStorage.getItem('user') || 'null')
-    setUser(u)
-  }, [])
+  const [user] = useState(() => JSON.parse(localStorage.getItem('user') || 'null'))
 
   const role = getRoleFromUser(user)
   const menuConfig = role && roles[role] ? roles[role] : roles.ESTUDIANTE
 
   return (
     <aside className="w-64 bg-gradient-to-b from-blue-900 to-blue-950 text-white min-h-screen flex flex-col shadow-xl overflow-y-auto sticky top-0 h-screen shrink-0">
-      <div className="p-5 border-b border-blue-800">
-        <Link to="/dashboard" className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-lg flex items-center justify-center shadow-md">
-            <BookMarked className="w-5 h-5 text-white" />
-          </div>
-          <div>
-            <h2 className="text-base font-bold leading-tight">UNIVERSE</h2>
-            <p className="text-xs text-blue-300">EPIS - UPT</p>
-          </div>
-        </Link>
-      </div>
-
-      <nav className="flex-1 p-3 space-y-0.5 overflow-y-auto">
+      <nav className="flex-1 p-3 space-y-0.5 overflow-y-auto mt-2">
         {menuConfig.items.map((item, index) => {
           if (item.separator) {
             return <div key={index} className="border-t border-blue-800 my-2" />

@@ -27,6 +27,7 @@ import Faq from './pages/Faq'
 import Convalidacion from './pages/Convalidacion'
 import AdminPanel from './pages/AdminPanel'
 import ProtectedRoute from './components/ProtectedRoute'
+import AsistenteFlotante from './components/AsistenteFlotante'
 
 function App() {
   return (
@@ -60,6 +61,7 @@ function App() {
         <Route path="/convalidacion" element={<ProtectedRoute><Convalidacion /></ProtectedRoute>} />
         <Route path="/admin" element={<ProtectedRoute><AdminPanel /></ProtectedRoute>} />
       </Routes>
+      <AsistenteFlotante />
     </div>
   )
 }
